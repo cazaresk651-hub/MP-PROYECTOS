@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#103d2a">
+  <meta name="description" content="MP Proyectos. Obra eléctrica, instrumentación, fibra óptica e ingeniería aplicada para la industria.">
+  <title>MP Proyectos | Ingeniería aplicada</title>
+
+  <style>
+    :root {
+      --green: #167447;
+      --dark: #103d2a;
+      --lime: #b9e76b;
+      --text: #17251d;
+      --muted: #647168;
+      --bg: #f6f8f5;
+      --white: #fff;
+      --border: #e4eae4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .container { width: min(1160px, 91%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      border-radius: 13px;
+      background: var(--dark);
+      color: var(--lime);
+      font-size: 17px;
+      letter-spacing: -1px;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 4px;
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 21px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: white;
+      font-weight: 750;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .button.light {
+      color: var(--dark);
+      background: white;
+    }
+
+    .hero {
+      background: var(--dark);
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-grid {
+      min-height: 590px;
+      padding-top: 75px;
+      padding-bottom: 75px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.5vw, 70px);
+      line-height: 1.05;
+      letter-spacing: -2.5px;
+      margin-bottom: 24px;
+    }
+
+    h1 span { color: var(--lime); }
+
+    .hero p {
+      color: #d0ded4;
+      max-width: 530px;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-visual {
+      min-height: 390px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(0deg, rgba(7,30,19,.85), rgba(7,30,19,.03) 75%),
+        url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+    }
+
+    .visual-label {
+      position: absolute;
+      left: 25px;
+      right: 25px;
+      bottom: 25px;
+    }
+
+    .visual-label span {
+      display: inline-block;
+      color: var(--dark);
+      background: var(--lime);
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .visual-label h2 {
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-item {
+      padding: 25px 15px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .trust-item + .trust-item { border-left: 1px solid var(--border); }
+    .trust-item span { color: var(--green); margin-right: 8px; }
+
+    section.content-section { padding: 88px 0; }
+
+    .section-head { max-width: 690px; margin-bottom: 38px; }
+
+    .section-head.center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-kicker {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2.section-title {
+      font-size: clamp(31px, 4vw, 46px);
+      line-height: 1.15;
+      letter-spacing: -1.3px;
+      margin-bottom: 15px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .service {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 27px;
+      background: white;
+      transition: .25s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: #9dc7a9;
+      box-shadow: 0 14px 35px #103d2a0e;
+    }
+
+    .service-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: #eaf4e9;
+      color: var(--green);
+      font-size: 21px;
+      margin-bottom: 20px;
+    }
+
+    .service h3 { font-size: 18px; margin-bottom: 10px; }
+    .service p { font-size: 13px; color: var(--muted); }
+
+    .about {
+      background: var(--bg);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .about-box {
+      min-height: 320px;
+      border-radius: 16px;
+      background: var(--green);
+      color: white;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .about-box strong {
+      display: block;
+      color: var(--lime);
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .about-box p { color: #e2efe5; font-size: 14px; }
+
+    .about-copy p { color: var(--muted); margin: 16px 0; }
+
+    .values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .values span {
+      border: 1px solid #cbd9cc;
+      border-radius: 30px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .vacancies { background: var(--bg); }
+
+    .vacancy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .vacancy {
+      padding: 26px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .vacancy-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      background: #eaf4e9;
+      color: var(--green);
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 1px;
+      margin-bottom: 13px;
+    }
+
+    .vacancy h3 { font-size: 20px; margin-bottom: 9px; }
+    .vacancy p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+
+    .vacancy .button { width: 100%; }
+
+    .cta {
+      background: var(--lime);
+      color: var(--dark);
+      padding: 55px 0;
+    }
+
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .cta h2 { font-size: clamp(27px, 3vw, 38px); line-height: 1.15; }
+    .cta p { margin-top: 10px; font-size: 14px; }
+
+    .cta .button { background: var(--dark); flex-shrink: 0; }
+
+    footer {
+      background: #0b281a;
+      color: white;
+      padding: 48px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      padding-bottom: 30px;
+    }
+
+    footer h3 { font-size: 16px; margin-bottom: 13px; }
+    footer p { color: #c6d6ca; font-size: 13px; max-width: 500px; }
+    footer a { color: var(--lime); }
+    .footer-bottom {
+      border-top: 1px solid #ffffff24;
+      padding-top: 20px;
+      color: #b9cbbd;
+      font-size: 11px;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links { gap: 13px; }
+      .nav-links .nav-extra { display: none; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-grid { padding-top: 60px; padding-bottom: 55px; }
+      .hero-visual { min-height: 350px; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .about-box { min-height: 240px; }
+    }
+
+    @media (max-width: 540px) {
+      .nav { min-height: 70px; }
+      .brand { font-size: 12px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .nav-links { font-size: 12px; }
+      .nav-links .button { padding: 10px 12px; }
+      h1 { font-size: 45px; }
+      .hero-visual { min-height: 310px; }
+      .trust-item { font-size: 10px; padding: 17px 6px; }
+      section.content-section { padding: 62px 0; }
+      .services, .vacancy-grid, .footer-grid { grid-template-columns: 1fr; }
+      .service, .vacancy { padding: 22px; }
+      .cta-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark">MP</span>
+        <span>
+          MP PROYECTOS
+          <small>INGENIERÍA APLICADA</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-extra" href="#servicios">Servicios</a>
+        <a class="nav-extra" href="#empresa">Empresa</a>
+        <a href="#vacantes" class="button">Vacantes ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Proyectos Técnicos e Ingeniería Aplicada</div>
+          <h1>Ingeniería que mueve a la <span>industria.</span></h1>
+          <p>
+            Desarrollamos soluciones técnicas para proyectos industriales,
+            con enfoque en obra eléctrica, instrumentación, fibra óptica
+            y mantenimiento.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#servicios">Conoce nuestros servicios ↗</a>
+            <a class="button light" href="#vacantes">Únete al equipo</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" role="img"
+             aria-label="Imagen ilustrativa de ingeniería industrial">
+          <div class="visual-label">
+            <span>Compromiso industrial</span>
+            <h2>Soluciones técnicas para cada proyecto.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container trust-bar">
+      <div class="trust-item"><span>◆</span> Seguridad</div>
+      <div class="trust-item"><span>◆</span> Calidad</div>
+      <div class="trust-item"><span>◆</span> Compromiso</div>
+    </div>
+
+    <section class="content-section" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Nuestros servicios</div>
+          <h2 class="section-title">Experiencia técnica al servicio de la industria.</h2>
+          <p>
+            Participamos en trabajos especializados para instalaciones y
+            proyectos industriales, de acuerdo con el alcance de cada servicio.
+          </p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <div class="service-icon">ϟ</div>
+            <h3>Obra eléctrica</h3>
+            <p>Instalación, mantenimiento y trabajos eléctricos en proyectos industriales.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">⌁</div>
+            <h3>Instrumentación</h3>
+            <p>Apoyo técnico en instrumentos, equipos y sistemas de control industrial.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">⌘</div>
+            <h3>Fibra óptica</h3>
+            <p>Trabajos de instalación y servicios de infraestructura de comunicaciones.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">⚙</div>
+            <h3>Mantenimiento industrial</h3>
+            <p>Actividades de conservación y mantenimiento de instalaciones y equipos.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">◎</div>
+            <h3>Puesta a tierra</h3>
+            <p>Actividades técnicas relacionadas con sistemas de puesta a tierra.</p>
+          </article>
+
+          <article class="service">
+            <div class="service-icon">＋</div>
+            <h3>Seguridad industrial</h3>
+            <p>Atención a los riesgos y cumplimiento de las medidas de seguridad aplicables.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section about" id="empresa">
+      <div class="container about-grid">
+        <div class="about-box">
+          <div>
+            <strong>MP</strong>
+            <p>Proyectos Técnicos e Ingeniería Aplicada MP, S.A. de C.V.</p>
+          </div>
+          <p>Minatitlán, Veracruz, México</p>
+        </div>
+
+        <div class="about-copy">
+          <div class="section-kicker">Quiénes somos</div>
+          <h2 class="section-title">Soluciones con visión industrial.</h2>
+          <p>
+            Somos una empresa enfocada en servicios de ingeniería aplicada
+            y trabajos industriales, con especial atención a la obra eléctrica.
+          </p>
+          <p>
+            Nuestro objetivo es contribuir al desarrollo de los proyectos
+            mediante la planeación, el trabajo en equipo y la atención a
+            los requisitos técnicos y de seguridad.
+          </p>
+          <div class="values">
+            <span>Trabajo en equipo</span>
+            <span>Responsabilidad</span>
+            <span>Seguridad</span>
+            <span>Calidad</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section vacancies" id="vacantes">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Trabaja con nosotros</div>
+          <h2 class="section-title">Construye tu futuro con MP Proyectos.</h2>
+          <p>
+            Consulta nuestras oportunidades laborales y de residencia profesional.
+            Selecciona una opción para continuar con tu postulación.
+          </p>
+        </div>
+
+        <div class="vacancy-grid">
+          <article class="vacancy">
+            <span class="vacancy-tag">PERSONAL OPERATIVO</span>
+            <h3>Ayudante Eléctrico</h3>
+            <p>Apoyo en instalaciones y trabajos eléctricos en campo.</p>
+            <a class="button apply" href="#postulacion" data-vacancy="Ayudante Eléctrico">Me interesa ↗</a>
+          </article>
+
+          <article class="vacancy">
+            <span class="vacancy-tag">PERSONAL OPERATIVO</span>
+            <h3>Ayudante General</h3>
+            <p>Apoyo en actividades generales del proyecto y preparación del área de trabajo.</p>
+            <a class="button apply" href="#postulacion" data-vacancy="Ayudante General">Me interesa ↗</a>
+          </article>
+
+          <article class="vacancy">
+            <span class="vacancy-tag">PERSONAL OPERATIVO</span>
+            <h3>Ayudante Instrumentista</h3>
+            <p>Apoyo en actividades técnicas relacionadas con instrumentación industrial.</p>
+            <a class="button apply" href="#postulacion" data-vacancy="Ayudante Instrumentista">Me interesa ↗</a>
+          </article>
+
+          <article class="vacancy">
+            <span class="vacancy-tag">ESTUDIANTES</span>
+            <h3>Residencias profesionales</h3>
+            <p>Oportunidad para estudiantes que desean adquirir experiencia profesional.</p>
+            <a class="button apply" href="#postulacion" data-vacancy="Residencias profesionales">Me interesa ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="postulacion">
+      <div class="container cta-inner">
+        <div>
+          <h2>¿Quieres formar parte del equipo?</h2>
+          <p>Continúa al formulario de postulación y comparte tu información.</p>
+        </div>
+        <a class="button" href="https://script.google.com/macros/s/AKfycbyJyu4nAjVzOfNX6cp5mFe_o-g1RmxNZa5KtCuXyQslLDrp1trchPD1Hon-eVzt-Awqxw/exec" target="_blank" rel="noopener noreferrer">
+          Abrir formulario ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>MP PROYECTOS</h3>
+          <p>
+            Proyectos Técnicos e Ingeniería Aplicada MP, S.A. de C.V.
+            Servicios de ingeniería y obra eléctrica para la industria.
+          </p>
+        </div>
+        <div>
+          <h3>Ubicación</h3>
+          <p>Minatitlán, Veracruz, México</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> Proyectos Técnicos e Ingeniería Aplicada MP, S.A. de C.V.
+        Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".apply").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const vacancy = this.getAttribute("data-vacancy");
+        try {
+          sessionStorage.setItem("mp_vacante_seleccionada", vacancy);
+        } catch (error) {
+          // La navegación funciona aunque el navegador bloquee sessionStorage.
+        }
+      });
+    });
+  </script>
+</body>
+</html>
