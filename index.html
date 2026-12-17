@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -108,6 +109,17 @@
     .button:hover {
       background: var(--dark);
       transform: translateY(-2px);
+    }
+
+    /* Estilo del nuevo botón Seguimiento */
+    .button.seguimiento-button {
+      background: var(--dark);
+      color: white;
+      white-space: nowrap;
+    }
+
+    .button.seguimiento-button:hover {
+      background: var(--green);
     }
 
     .button.light {
@@ -393,6 +405,7 @@
     footer h3 { font-size: 16px; margin-bottom: 13px; }
     footer p { color: #c6d6ca; font-size: 13px; max-width: 500px; }
     footer a { color: var(--lime); }
+
     .footer-bottom {
       border-top: 1px solid #ffffff24;
       padding-top: 20px;
@@ -414,8 +427,8 @@
       .nav { min-height: 70px; }
       .brand { font-size: 12px; }
       .brand-mark { width: 39px; height: 39px; }
-      .nav-links { font-size: 12px; }
-      .nav-links .button { padding: 10px 12px; }
+      .nav-links { font-size: 12px; gap: 7px; }
+      .nav-links .button { padding: 10px 9px; font-size: 11px; }
       h1 { font-size: 45px; }
       .hero-visual { min-height: 310px; }
       .trust-item { font-size: 10px; padding: 17px 6px; }
@@ -442,6 +455,14 @@
         <a class="nav-extra" href="#servicios">Servicios</a>
         <a class="nav-extra" href="#empresa">Empresa</a>
         <a href="#vacantes" class="button">Vacantes ↗</a>
+
+        <!-- NUEVO BOTÓN DE SEGUIMIENTO -->
+        <a
+          href="https://script.google.com/macros/s/AKfycbyJyu4nAjVzOfNX6cp5mFe_o-g1RmxNZa5KtCuXyQslLDrp1trchPD1Hon-eVzt-Awqxw/exec?page=seguimiento"
+          class="button seguimiento-button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Seguimiento ↗</a>
       </nav>
     </div>
   </header>
